@@ -1,5 +1,6 @@
 import { CanonicalChartSchema } from '../types/canonical-schema';
 import { completeChartSchemas, getAllCompleteChartTypes } from './complete-chart-schemas';
+import { completeChartSchemas, getAllCompleteChartTypes } from './complete-chart-schemas';
 
 /**
  * Complete canonical schemas for all 154+ D3 chart types
@@ -1341,6 +1342,12 @@ export const chartSchemas: Record<string, CanonicalChartSchema> = {
   }
 };
 
+// Combine all schemas
+export const allChartSchemas = {
+  ...chartSchemas,
+  ...completeChartSchemas
+};
+
 // Helper function to get all chart types
 export function getAllChartTypes(): string[] {
   return Object.keys(chartSchemas);
@@ -1348,7 +1355,7 @@ export function getAllChartTypes(): string[] {
 
 // Helper function to get schema by type
 export function getSchemaByType(type: string): CanonicalChartSchema | null {
-  return chartSchemas[type] || null;
+  return allChartSchemas[type] || null;
 }
 
 // Export combined schemas

@@ -1,7 +1,7 @@
 import { CanonicalChartRenderer } from '../renderer/canonical-renderer';
 import { CanonicalChartSchema } from '../types/canonical-schema';
 import { allChartSchemas, getAllChartTypes } from '../examples/chart-schemas';
-import { getAllCompleteChartTypes } from '../examples/complete-chart-schemas';
+import { getAllCompleteChartTypes, TOTAL_CHART_COUNT } from '../examples/complete-chart-schemas';
 
 export class DemoApp {
   private currentRenderer: CanonicalChartRenderer | null = null;
@@ -21,6 +21,12 @@ export class DemoApp {
     const selector = document.getElementById('chart-selector') as HTMLSelectElement;
     const types = [...getAllChartTypes(), ...getAllCompleteChartTypes()];
     
+    // Add total count info
+    const totalOption = document.createElement('option');
+    totalOption.disabled = true;
+    totalOption.textContent = `--- ${TOTAL_CHART_COUNT}+ Chart Types Available ---`;
+    selector.appendChild(totalOption);
+    
     types.forEach(type => {
       const option = document.createElement('option');
       option.value = type;
@@ -30,7 +36,9 @@ export class DemoApp {
 
     selector.addEventListener('change', (e) => {
       const target = e.target as HTMLSelectElement;
-      this.loadChart(target.value);
+      if (target.value) {
+        this.loadChart(target.value);
+      }
     });
 
     // Setup schema editor
@@ -66,7 +74,7 @@ export class DemoApp {
   }
 
   private loadInitialChart(): void {
-    const firstType = getAllChartTypes()[0];
+    const firstType = getAllCompleteChartTypes()[0];
     this.loadChart(firstType);
   }
 
@@ -78,6 +86,10 @@ export class DemoApp {
     this.updateSchemaEditor();
     this.renderChart(schema);
     this.updateInfo(schema);
+    
+    // Update chart title
+    const titleElement = document.getElementById('chart-title') as HTMLElement;
+    titleElement.textContent = schema.title || this.formatChartTypeName(type);
   }
 
   private updateSchemaEditor(): void {
@@ -112,7 +124,7 @@ export class DemoApp {
       await this.currentRenderer.render();
 
       this.clearError();
-      this.showSuccess('Chart rendered successfully!');
+      this.showSuccess(`Chart rendered successfully! (${schema.id})`);
     } catch (error) {
       console.error('Rendering error:', error);
       this.showError(`Rendering error: ${(error as Error).message}`);

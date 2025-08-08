@@ -2,11 +2,13 @@
 
 A truly universal, canonical schema structure for rendering **any** D3.js chart without chart-type-specific logic. This system eliminates all switch/if statements during rendering by using a completely declarative, data-driven approach.
 
+**✨ Now includes complete default data for all 154+ D3 chart types!**
+
 ## Features
 
 - **🎯 Zero Chart-Type Logic**: No switch statements or if/else chains based on chart type
 - **🔄 Universal Rendering**: Single renderer handles all 154+ D3 chart types
-- **📊 Complete Coverage**: Bar charts, force networks, geographic maps, hierarchical layouts, real-time streams, and more
+- **📊 Complete Coverage**: All 154+ chart types with realistic default data
 - **🧠 Smart Data Analysis**: Automatic schema generation from data structure analysis
 - **🎨 Declarative Design**: Pure data-driven configuration
 - **⚡ High Performance**: Optimized rendering pipeline with caching and lazy evaluation
@@ -14,6 +16,7 @@ A truly universal, canonical schema structure for rendering **any** D3.js chart 
 - **📱 Responsive**: Built-in responsive design and interaction handling
 - **♿ Accessible**: Comprehensive accessibility features
 - **🎭 Animated**: Rich animation and transition system
+- **🎲 Ready-to-Use**: Complete default data for immediate testing
 
 ## Core Philosophy
 
@@ -54,6 +57,23 @@ const chart = await CanonicalChartSystem.createFromData(container, data, {
   width: 800,
   height: 400
 });
+```
+
+### Browse All 154+ Chart Types
+
+```typescript
+import { completeChartSchemas, getAllCompleteChartTypes } from 'd3-chart-schema';
+
+// Get all available chart types
+const chartTypes = getAllCompleteChartTypes();
+console.log(`${chartTypes.length} chart types available!`);
+
+// Render any chart type with default data
+const barChart = completeChartSchemas.barChart;
+const scatterPlot = completeChartSchemas.scatterPlot;
+const forceGraph = completeChartSchemas.forceDirectedGraph;
+const choropleth = completeChartSchemas.choropleth;
+// ... and 150+ more!
 ```
 
 ### Manual Schema Definition
@@ -192,16 +212,60 @@ behaviors: [
 
 ## Supported Visualizations
 
-The canonical schema can represent **any** D3 visualization:
+The canonical schema can represent **all 154+** D3 visualizations with complete default data:
 
-- **Basic**: Bar, line, area, scatter, pie, histogram
-- **Statistical**: Box plots, violin plots, density contours, parallel coordinates
-- **Hierarchical**: Treemap, sunburst, pack, tree, cluster, icicle
-- **Network**: Force-directed, Sankey, chord, arc diagrams
-- **Geographic**: Choropleth, cartogram, bubble maps, projections
-- **Specialized**: Candlestick, horizon, calendar, ridgeline
-- **Interactive**: Zoomable, brushable, real-time, animated
-- **Custom**: Any combination of marks, scales, and behaviors
+### Basic Charts (12 types)
+- Bar, horizontal bar, stacked bar, grouped bar, diverging bar
+- Line, multi-line, area, stacked area, streamgraph
+- Scatter, bubble, dot plot, beeswarm
+
+### Statistical Charts (15 types)  
+- Histogram, box plot, violin plot, density contour, hexbin
+- Heatmap, calendar, ridgeline, parallel coordinates, SPLOM
+- Q-Q plot, kernel density, normal quantile, bivariate choropleth
+
+### Hierarchical Charts (12 types)
+- Treemap, sunburst, icicle, pack, tree, cluster
+- Indented tree, radial tree, radial cluster, cascaded treemap
+- Nested treemap, collapsible tree, tree of life
+
+### Network Charts (8 types)
+- Force-directed, arc diagram, Sankey, chord diagram
+- Hierarchical edge bundling, mobile patent suits, temporal networks
+- Disjoint force graphs, force-directed trees
+
+### Geographic Charts (20 types)
+- Choropleth, cartogram, spike map, bubble map, world map
+- Orthographic, stereographic, projection comparisons
+- Tissot indicatrix, graticule labels, antimeridian cutting
+- Clipped map tiles, raster tiles, vector tiles, Web Mercator
+- US/World airports Voronoi, seamless zoomable tiles
+
+### Specialized Charts (25 types)
+- Candlestick, Bollinger bands, horizon, slope, Marimekko
+- Timeline, Gantt, difference, radial area, moving average
+- Change line, index chart, inequality visualizations
+- Cancer survival rates, parallel sets, Marey's trains
+- New Zealand tourists, Icelandic population, revenue formats
+- Impact of vaccines, sea ice extent, styled axes, inline labels
+
+### Interactive Charts (15 types)
+- Brushable scatterplot/matrix, zoomable area/bar/circle packing
+- Zoomable icicle/sunburst/treemap, zoom to bounding box
+- Panable chart, scatterplot tour, smooth zooming
+- Connected scatterplot, line with tooltip
+
+### Animated Charts (12 types)
+- Animated treemap, arc tween, bar chart transitions
+- Pie chart update, stacked-to-grouped bars, streamgraph transitions
+- Real-time horizon, world tour, projection transitions
+- Orthographic-to-equirectangular, temporal force graphs
+
+### Advanced Visualizations (35+ types)
+- Star map, solar path, solar terminator, vector field
+- Threshold/gradient encoding, variable color line
+- Volcano/GeoTIFF contours, Versor dragging, text occlusion
+- US population trends, Walmart growth, and many more specialized visualizations
 
 ## API Reference
 
@@ -222,6 +286,12 @@ static validateSchema(schema: CanonicalChartSchema): ValidationResult
 
 // Get examples
 static getExamples(): Record<string, CanonicalChartSchema>
+
+// Get all 154+ chart types with default data
+static getAllChartTypes(): string[]
+
+// Get specific chart with default data
+static getChartByType(type: string): CanonicalChartSchema
 ```
 
 ### CanonicalChartRenderer
@@ -332,12 +402,13 @@ encoding: {
 
 ## Contributing
 
-This canonical approach makes contributions much easier:
+This canonical approach makes contributions much easier with 154+ examples:
 
 1. **New chart types**: Just add examples, no renderer changes needed
 2. **New transforms**: Add to transform system, works with all charts
 3. **New interactions**: Add to behavior system, universal application
 4. **New mark types**: Add to mark system, composable with everything
+5. **Complete coverage**: All major D3 chart types already included with data
 
 ## License
 
